@@ -1,5 +1,5 @@
-$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe scripts/negative_control.py
-# started=2026-12-04T16:39:02+00:00 duration_s=19.17
+$ python scripts/negative_control.py
+# started=2026-12-04T17:36:02+00:00 duration_s=15.26
 # exit_code=0
 --- stdout ---
 A1_deposit_category_422: expected=422 actual=422 PASS

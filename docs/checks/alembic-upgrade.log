@@ -1,5 +1,5 @@
-$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe -m alembic upgrade head
-# started=2026-12-04T16:35:24+00:00 duration_s=2.80
+$ python -m alembic upgrade head
+# started=2026-12-04T17:31:59+00:00 duration_s=2.58
 # exit_code=0
 --- stdout ---
 

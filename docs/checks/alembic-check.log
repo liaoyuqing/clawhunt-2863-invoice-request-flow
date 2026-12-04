@@ -1,5 +1,5 @@
-$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe -m alembic check
-# started=2026-12-04T16:35:29+00:00 duration_s=12.71
+$ python -m alembic check
+# started=2026-12-04T17:32:04+00:00 duration_s=14.73
 # exit_code=0
 --- stdout ---
 No new upgrade operations detected.

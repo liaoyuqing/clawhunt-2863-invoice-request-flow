@@ -1,5 +1,5 @@
-$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe -m alembic downgrade base
-# started=2026-12-04T16:39:25+00:00 duration_s=4.28
+$ python -m alembic downgrade base
+# started=2026-12-04T17:36:20+00:00 duration_s=1.84
 # exit_code=0
 --- stdout ---
 

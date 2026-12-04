@@ -11,6 +11,7 @@ recorded.
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import sys
 from datetime import UTC, datetime
@@ -25,8 +26,9 @@ def run(name: str, args: list[str]) -> tuple[bool, str]:
     started = datetime.now(UTC)
     proc = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=1800)
     took = (datetime.now(UTC) - started).total_seconds()
+    shown = ["python" if a == PY else a for a in args]
     body = (
-        f"$ {args[0]} " + " ".join(args[1:]) + "\n"
+        f"$ {shown[0]} " + " ".join(shown[1:]) + "\n"
         f"# started={started.isoformat(timespec='seconds')} duration_s={took:.2f}\n"
         f"# exit_code={proc.returncode}\n"
         "--- stdout ---\n"
@@ -34,6 +36,8 @@ def run(name: str, args: list[str]) -> tuple[bool, str]:
         "--- stderr ---\n"
         f"{proc.stderr}\n"
     )
+    body = body.replace(PY, "python").replace(str(ROOT), "<repo>").replace(str(ROOT).replace(chr(92), "/"), "<repo>")
+    body = re.sub(r"[A-Za-z]:\\[^\s'\",;)]+", "<path>", body)
     (OUT / f"{name}.log").write_text(body, encoding="utf-8")
     print(f"{name:<28} exit={proc.returncode} {took:6.2f}s")
     return proc.returncode == 0, body

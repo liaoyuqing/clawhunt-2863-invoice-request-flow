@@ -1,5 +1,5 @@
-$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe scripts/dependency_report.py
-# started=2026-12-04T16:35:24+00:00 duration_s=0.38
+$ python scripts/dependency_report.py
+# started=2026-12-04T17:31:59+00:00 duration_s=0.18
 # exit_code=0
 --- stdout ---
 python: 3.11.9

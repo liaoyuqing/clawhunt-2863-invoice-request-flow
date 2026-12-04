@@ -1,5 +1,5 @@
-$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe scripts/seed_mappings.py
-# started=2026-12-04T16:35:42+00:00 duration_s=3.51
+$ python scripts/seed_mappings.py
+# started=2026-12-04T17:32:19+00:00 duration_s=3.39
 # exit_code=0
 --- stdout ---
 membership_fee  Annual membership service fee            3070301000000000000   600 bp invoiceable=True
