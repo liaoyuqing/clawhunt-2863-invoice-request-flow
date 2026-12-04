@@ -1,0 +1,9 @@
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe -c import sys,platform;print(sys.version);print(platform.platform())
+# started=2026-12-04T16:35:23+00:00 duration_s=0.21
+# exit_code=0
+--- stdout ---
+3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]
+Windows-10-10.0.26300-SP0
+
+--- stderr ---
+

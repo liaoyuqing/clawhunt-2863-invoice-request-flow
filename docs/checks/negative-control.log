@@ -1,0 +1,22 @@
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe scripts/negative_control.py
+# started=2026-12-04T15:52:49+00:00 duration_s=21.01
+# exit_code=0
+--- stdout ---
+A1_deposit_category_422: expected=422 actual=422 PASS
+A2_deposit_error_code: expected=DEPOSIT_NOT_INVOICEABLE actual=DEPOSIT_NOT_INVOICEABLE PASS
+A3_same_payload_fee_201: expected=201 actual=201 PASS
+B1_unsettled_payment_first_422: expected=422 actual=422 PASS
+B2_unsettled_error_code: expected=PAYMENT_NOT_SETTLED actual=PAYMENT_NOT_SETTLED PASS
+B3_same_payload_settled_201: expected=201 actual=201 PASS
+C1_consultant_review_403: expected=403 actual=403 PASS
+C2_consultant_error_code: expected=FORBIDDEN actual=FORBIDDEN PASS
+C3_same_request_finance_200: expected=200 actual=200 PASS
+C4_same_request_finance_issued: expected=issued actual=issued PASS
+D1_already_invoiced_409: expected=409 actual=409 PASS
+D2_already_invoiced_details_status: expected=invoiced actual=invoiced PASS
+D3_repeat_same_installment_409: expected=409 actual=409 PASS
+SUMMARY: failed=0
+RESULT: PASS
+
+--- stderr ---
+

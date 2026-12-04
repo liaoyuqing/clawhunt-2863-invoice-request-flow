@@ -1,0 +1,10 @@
+$ C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe -m alembic current
+# started=2026-12-04T16:35:27+00:00 duration_s=2.19
+# exit_code=0
+--- stdout ---
+0001_invoice_flow (head)
+
+--- stderr ---
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+

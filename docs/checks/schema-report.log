@@ -1,0 +1,232 @@
+database: clawhunt2863
+server: PostgreSQL 16.16 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 12.3.0 20230508 (Anolis OS 12.3.0-15), 64-bit
+
+table | column | type | nullable | default
+alembic_version | version_num | character varying | NO | 
+billing_profiles | id | uuid | NO | 
+billing_profiles | org_id | uuid | NO | 
+billing_profiles | site_id | uuid | NO | 
+billing_profiles | created_at | timestamp with time zone | NO | now()
+billing_profiles | created_by | uuid | YES | 
+billing_profiles | updated_at | timestamp with time zone | NO | now()
+billing_profiles | deleted_at | timestamp with time zone | YES | 
+billing_profiles | company_id | uuid | NO | 
+billing_profiles | title | character varying | NO | 
+billing_profiles | tax_no | character varying | NO | 
+billing_profiles | address | character varying | YES | 
+billing_profiles | phone | character varying | YES | 
+billing_profiles | bank_name | character varying | YES | 
+billing_profiles | bank_account | character varying | YES | 
+billing_profiles | is_default | boolean | NO | false
+installments | id | uuid | NO | 
+installments | org_id | uuid | NO | 
+installments | site_id | uuid | NO | 
+installments | created_at | timestamp with time zone | NO | now()
+installments | created_by | uuid | YES | 
+installments | updated_at | timestamp with time zone | NO | now()
+installments | deleted_at | timestamp with time zone | YES | 
+installments | company_id | uuid | NO | 
+installments | contract_id | uuid | NO | 
+installments | period_no | integer | NO | 
+installments | category | character varying | NO | 
+installments | amount_cents | bigint | NO | 
+installments | currency | character varying | NO | 'CNY'::character varying
+installments | due_date | timestamp with time zone | YES | 
+installments | settlement_status | character varying | NO | 'unsettled'::character varying
+installments | settled_at | timestamp with time zone | YES | 
+installments | invoice_status | character varying | NO | 'not_invoiced'::character varying
+invoice_adapter_settings | id | uuid | NO | 
+invoice_adapter_settings | org_id | uuid | NO | 
+invoice_adapter_settings | site_id | uuid | NO | 
+invoice_adapter_settings | created_at | timestamp with time zone | NO | now()
+invoice_adapter_settings | created_by | uuid | YES | 
+invoice_adapter_settings | updated_at | timestamp with time zone | NO | now()
+invoice_adapter_settings | deleted_at | timestamp with time zone | YES | 
+invoice_adapter_settings | timing_mode | character varying | NO | 'invoice_first'::character varying
+invoice_adapter_settings | adapter_name | character varying | NO | 'local_sync'::character varying
+invoice_adapter_settings | adapter_mode | character varying | NO | 'sync'::character varying
+invoice_adapter_settings | fail_next_count | integer | NO | 0
+invoice_adapter_settings | fail_code | character varying | YES | 
+invoice_item_mappings | id | uuid | NO | 
+invoice_item_mappings | org_id | uuid | NO | 
+invoice_item_mappings | site_id | uuid | NO | 
+invoice_item_mappings | created_at | timestamp with time zone | NO | now()
+invoice_item_mappings | created_by | uuid | YES | 
+invoice_item_mappings | updated_at | timestamp with time zone | NO | now()
+invoice_item_mappings | deleted_at | timestamp with time zone | YES | 
+invoice_item_mappings | category | character varying | NO | 
+invoice_item_mappings | item_name | character varying | NO | 
+invoice_item_mappings | tax_code | character varying | NO | 
+invoice_item_mappings | tax_rate_bp | integer | NO | 
+invoice_item_mappings | invoiceable | boolean | NO | true
+invoice_request_events | id | uuid | NO | 
+invoice_request_events | org_id | uuid | NO | 
+invoice_request_events | site_id | uuid | NO | 
+invoice_request_events | created_at | timestamp with time zone | NO | now()
+invoice_request_events | created_by | uuid | YES | 
+invoice_request_events | updated_at | timestamp with time zone | NO | now()
+invoice_request_events | deleted_at | timestamp with time zone | YES | 
+invoice_request_events | request_id | uuid | NO | 
+invoice_request_events | event | character varying | NO | 
+invoice_request_events | from_status | character varying | YES | 
+invoice_request_events | to_status | character varying | YES | 
+invoice_request_events | actor_id | uuid | YES | 
+invoice_request_events | actor_role | character varying | YES | 
+invoice_request_events | note | text | YES | 
+invoice_request_installments | id | uuid | NO | 
+invoice_request_installments | org_id | uuid | NO | 
+invoice_request_installments | site_id | uuid | NO | 
+invoice_request_installments | created_at | timestamp with time zone | NO | now()
+invoice_request_installments | created_by | uuid | YES | 
+invoice_request_installments | updated_at | timestamp with time zone | NO | now()
+invoice_request_installments | deleted_at | timestamp with time zone | YES | 
+invoice_request_installments | request_id | uuid | NO | 
+invoice_request_installments | installment_id | uuid | NO | 
+invoice_request_installments | sequence | integer | NO | 
+invoice_request_installments | amount_cents | bigint | NO | 
+invoice_request_installments | invoice_status | character varying | NO | 'invoicing'::character varying
+invoice_request_items | id | uuid | NO | 
+invoice_request_items | org_id | uuid | NO | 
+invoice_request_items | site_id | uuid | NO | 
+invoice_request_items | created_at | timestamp with time zone | NO | now()
+invoice_request_items | created_by | uuid | YES | 
+invoice_request_items | updated_at | timestamp with time zone | NO | now()
+invoice_request_items | deleted_at | timestamp with time zone | YES | 
+invoice_request_items | request_id | uuid | NO | 
+invoice_request_items | sequence | integer | NO | 
+invoice_request_items | category | character varying | NO | 
+invoice_request_items | item_name | character varying | NO | 
+invoice_request_items | tax_code | character varying | NO | 
+invoice_request_items | tax_rate_bp | integer | NO | 
+invoice_request_items | amount_cents | bigint | NO | 
+invoice_request_items | tax_amount_cents | bigint | NO | 
+invoice_requests | id | uuid | NO | 
+invoice_requests | org_id | uuid | NO | 
+invoice_requests | site_id | uuid | NO | 
+invoice_requests | created_at | timestamp with time zone | NO | now()
+invoice_requests | created_by | uuid | YES | 
+invoice_requests | updated_at | timestamp with time zone | NO | now()
+invoice_requests | deleted_at | timestamp with time zone | YES | 
+invoice_requests | company_id | uuid | NO | 
+invoice_requests | request_no | character varying | NO | 
+invoice_requests | status | character varying | NO | 'draft'::character varying
+invoice_requests | timing_mode | character varying | NO | 
+invoice_requests | invoice_type | character varying | NO | 
+invoice_requests | currency | character varying | NO | 'CNY'::character varying
+invoice_requests | amount_total_cents | bigint | NO | 0
+invoice_requests | tax_total_cents | bigint | NO | 0
+invoice_requests | buyer_title | character varying | NO | 
+invoice_requests | buyer_tax_no | character varying | NO | 
+invoice_requests | buyer_address | character varying | YES | 
+invoice_requests | buyer_phone | character varying | YES | 
+invoice_requests | buyer_bank_name | character varying | YES | 
+invoice_requests | buyer_bank_account | character varying | YES | 
+invoice_requests | billing_profile_id | uuid | YES | 
+invoice_requests | remark | text | YES | 
+invoice_requests | adapter_name | character varying | YES | 
+invoice_requests | adapter_request_id | character varying | YES | 
+invoice_requests | adapter_status | character varying | YES | 
+invoice_requests | invoice_no | character varying | YES | 
+invoice_requests | last_error_code | character varying | YES | 
+invoice_requests | last_error_message | text | YES | 
+invoice_requests | retry_count | integer | NO | 0
+invoice_requests | created_by_role | character varying | YES | 
+invoice_requests | submitted_at | timestamp with time zone | YES | 
+invoice_requests | approved_by | uuid | YES | 
+invoice_requests | approved_at | timestamp with time zone | YES | 
+invoice_requests | rejected_by | uuid | YES | 
+invoice_requests | rejected_at | timestamp with time zone | YES | 
+invoice_requests | reject_reason | text | YES | 
+invoice_requests | issued_at | timestamp with time zone | YES | 
+
+index | table | definition
+alembic_version_pkc | alembic_version | CREATE UNIQUE INDEX alembic_version_pkc ON fin2863.alembic_version USING btree (version_num)
+billing_profiles_pkey | billing_profiles | CREATE UNIQUE INDEX billing_profiles_pkey ON fin2863.billing_profiles USING btree (id)
+ix_billing_profiles_company_id | billing_profiles | CREATE INDEX ix_billing_profiles_company_id ON fin2863.billing_profiles USING btree (company_id)
+ix_billing_profiles_org_company | billing_profiles | CREATE INDEX ix_billing_profiles_org_company ON fin2863.billing_profiles USING btree (org_id, company_id)
+ix_billing_profiles_org_id | billing_profiles | CREATE INDEX ix_billing_profiles_org_id ON fin2863.billing_profiles USING btree (org_id)
+ix_billing_profiles_site_id | billing_profiles | CREATE INDEX ix_billing_profiles_site_id ON fin2863.billing_profiles USING btree (site_id)
+uq_billing_profiles_default | billing_profiles | CREATE UNIQUE INDEX uq_billing_profiles_default ON fin2863.billing_profiles USING btree (org_id, company_id) WHERE (is_default AND (deleted_at IS NULL))
+installments_pkey | installments | CREATE UNIQUE INDEX installments_pkey ON fin2863.installments USING btree (id)
+ix_installments_company_id | installments | CREATE INDEX ix_installments_company_id ON fin2863.installments USING btree (company_id)
+ix_installments_contract_id | installments | CREATE INDEX ix_installments_contract_id ON fin2863.installments USING btree (contract_id)
+ix_installments_org_company | installments | CREATE INDEX ix_installments_org_company ON fin2863.installments USING btree (org_id, company_id)
+ix_installments_org_id | installments | CREATE INDEX ix_installments_org_id ON fin2863.installments USING btree (org_id)
+ix_installments_org_invoice_status | installments | CREATE INDEX ix_installments_org_invoice_status ON fin2863.installments USING btree (org_id, invoice_status)
+ix_installments_site_id | installments | CREATE INDEX ix_installments_site_id ON fin2863.installments USING btree (site_id)
+uq_installments_contract_period | installments | CREATE UNIQUE INDEX uq_installments_contract_period ON fin2863.installments USING btree (org_id, contract_id, period_no)
+invoice_adapter_settings_pkey | invoice_adapter_settings | CREATE UNIQUE INDEX invoice_adapter_settings_pkey ON fin2863.invoice_adapter_settings USING btree (id)
+uq_ads_org | invoice_adapter_settings | CREATE UNIQUE INDEX uq_ads_org ON fin2863.invoice_adapter_settings USING btree (org_id)
+invoice_item_mappings_pkey | invoice_item_mappings | CREATE UNIQUE INDEX invoice_item_mappings_pkey ON fin2863.invoice_item_mappings USING btree (id)
+ix_invoice_item_mappings_org_id | invoice_item_mappings | CREATE INDEX ix_invoice_item_mappings_org_id ON fin2863.invoice_item_mappings USING btree (org_id)
+ix_invoice_item_mappings_site_id | invoice_item_mappings | CREATE INDEX ix_invoice_item_mappings_site_id ON fin2863.invoice_item_mappings USING btree (site_id)
+uq_invoice_item_mappings_org_category | invoice_item_mappings | CREATE UNIQUE INDEX uq_invoice_item_mappings_org_category ON fin2863.invoice_item_mappings USING btree (org_id, category)
+invoice_request_events_pkey | invoice_request_events | CREATE UNIQUE INDEX invoice_request_events_pkey ON fin2863.invoice_request_events USING btree (id)
+ix_invoice_request_events_request | invoice_request_events | CREATE INDEX ix_invoice_request_events_request ON fin2863.invoice_request_events USING btree (request_id)
+ix_ire_org_id | invoice_request_events | CREATE INDEX ix_ire_org_id ON fin2863.invoice_request_events USING btree (org_id)
+ix_ire_site_id | invoice_request_events | CREATE INDEX ix_ire_site_id ON fin2863.invoice_request_events USING btree (site_id)
+invoice_request_installments_pkey | invoice_request_installments | CREATE UNIQUE INDEX invoice_request_installments_pkey ON fin2863.invoice_request_installments USING btree (id)
+ix_iri_installment | invoice_request_installments | CREATE INDEX ix_iri_installment ON fin2863.invoice_request_installments USING btree (installment_id)
+ix_iri_org_id | invoice_request_installments | CREATE INDEX ix_iri_org_id ON fin2863.invoice_request_installments USING btree (org_id)
+ix_iri_request | invoice_request_installments | CREATE INDEX ix_iri_request ON fin2863.invoice_request_installments USING btree (request_id)
+ix_iri_site_id | invoice_request_installments | CREATE INDEX ix_iri_site_id ON fin2863.invoice_request_installments USING btree (site_id)
+uq_iri_active_installment | invoice_request_installments | CREATE UNIQUE INDEX uq_iri_active_installment ON fin2863.invoice_request_installments USING btree (installment_id) WHERE ((invoice_status)::text = ANY ((ARRAY['invoicing'::character varying, 'invoiced'::character varying])::text[]))
+uq_iri_request_installment | invoice_request_installments | CREATE UNIQUE INDEX uq_iri_request_installment ON fin2863.invoice_request_installments USING btree (request_id, installment_id)
+invoice_request_items_pkey | invoice_request_items | CREATE UNIQUE INDEX invoice_request_items_pkey ON fin2863.invoice_request_items USING btree (id)
+ix_iri_items_org_id | invoice_request_items | CREATE INDEX ix_iri_items_org_id ON fin2863.invoice_request_items USING btree (org_id)
+ix_iri_items_request | invoice_request_items | CREATE INDEX ix_iri_items_request ON fin2863.invoice_request_items USING btree (request_id)
+ix_iri_items_site_id | invoice_request_items | CREATE INDEX ix_iri_items_site_id ON fin2863.invoice_request_items USING btree (site_id)
+uq_iri_items_request_sequence | invoice_request_items | CREATE UNIQUE INDEX uq_iri_items_request_sequence ON fin2863.invoice_request_items USING btree (request_id, sequence)
+invoice_requests_pkey | invoice_requests | CREATE UNIQUE INDEX invoice_requests_pkey ON fin2863.invoice_requests USING btree (id)
+ix_invoice_requests_company_id | invoice_requests | CREATE INDEX ix_invoice_requests_company_id ON fin2863.invoice_requests USING btree (company_id)
+ix_invoice_requests_org_company | invoice_requests | CREATE INDEX ix_invoice_requests_org_company ON fin2863.invoice_requests USING btree (org_id, company_id)
+ix_invoice_requests_org_id | invoice_requests | CREATE INDEX ix_invoice_requests_org_id ON fin2863.invoice_requests USING btree (org_id)
+ix_invoice_requests_org_status | invoice_requests | CREATE INDEX ix_invoice_requests_org_status ON fin2863.invoice_requests USING btree (org_id, status)
+ix_invoice_requests_site_id | invoice_requests | CREATE INDEX ix_invoice_requests_site_id ON fin2863.invoice_requests USING btree (site_id)
+uq_invoice_requests_org_request_no | invoice_requests | CREATE UNIQUE INDEX uq_invoice_requests_org_request_no ON fin2863.invoice_requests USING btree (org_id, request_no)
+
+constraint | table | definition
+alembic_version_pkc | alembic_version | PRIMARY KEY (version_num)
+billing_profiles_pkey | billing_profiles | PRIMARY KEY (id)
+ck_installments_amount_non_negative | installments | CHECK ((amount_cents >= 0))
+ck_installments_category | installments | CHECK (((category)::text = ANY ((ARRAY['membership_fee'::character varying, 'rent'::character varying, 'service_fee'::character varying, 'deposit'::character varying])::text[])))
+ck_installments_invoice_status | installments | CHECK (((invoice_status)::text = ANY ((ARRAY['not_invoiced'::character varying, 'invoicing'::character varying, 'invoiced'::character varying])::text[])))
+ck_installments_settlement | installments | CHECK (((settlement_status)::text = ANY ((ARRAY['unsettled'::character varying, 'settled'::character varying])::text[])))
+installments_pkey | installments | PRIMARY KEY (id)
+uq_installments_contract_period | installments | UNIQUE (org_id, contract_id, period_no)
+ck_ads_fail_count | invoice_adapter_settings | CHECK ((fail_next_count >= 0))
+ck_ads_mode | invoice_adapter_settings | CHECK (((adapter_mode)::text = ANY ((ARRAY['sync'::character varying, 'async'::character varying])::text[])))
+ck_ads_timing | invoice_adapter_settings | CHECK (((timing_mode)::text = ANY ((ARRAY['invoice_first'::character varying, 'payment_first'::character varying])::text[])))
+invoice_adapter_settings_pkey | invoice_adapter_settings | PRIMARY KEY (id)
+uq_ads_org | invoice_adapter_settings | UNIQUE (org_id)
+ck_item_mapping_rate | invoice_item_mappings | CHECK (((tax_rate_bp >= 0) AND (tax_rate_bp <= 10000)))
+invoice_item_mappings_pkey | invoice_item_mappings | PRIMARY KEY (id)
+uq_invoice_item_mappings_org_category | invoice_item_mappings | UNIQUE (org_id, category)
+invoice_request_events_pkey | invoice_request_events | PRIMARY KEY (id)
+invoice_request_events_request_id_fkey | invoice_request_events | FOREIGN KEY (request_id) REFERENCES invoice_requests(id) ON DELETE CASCADE
+ck_iri_invoice_status | invoice_request_installments | CHECK (((invoice_status)::text = ANY ((ARRAY['invoicing'::character varying, 'invoiced'::character varying, 'canceled'::character varying])::text[])))
+invoice_request_installments_installment_id_fkey | invoice_request_installments | FOREIGN KEY (installment_id) REFERENCES installments(id) ON DELETE RESTRICT
+invoice_request_installments_pkey | invoice_request_installments | PRIMARY KEY (id)
+invoice_request_installments_request_id_fkey | invoice_request_installments | FOREIGN KEY (request_id) REFERENCES invoice_requests(id) ON DELETE CASCADE
+uq_iri_request_installment | invoice_request_installments | UNIQUE (request_id, installment_id)
+invoice_request_items_pkey | invoice_request_items | PRIMARY KEY (id)
+invoice_request_items_request_id_fkey | invoice_request_items | FOREIGN KEY (request_id) REFERENCES invoice_requests(id) ON DELETE CASCADE
+uq_iri_items_request_sequence | invoice_request_items | UNIQUE (request_id, sequence)
+ck_invoice_requests_amount | invoice_requests | CHECK ((amount_total_cents >= 0))
+ck_invoice_requests_status | invoice_requests | CHECK (((status)::text = ANY ((ARRAY['draft'::character varying, 'pending_review'::character varying, 'approved'::character varying, 'issuing'::character varying, 'issued'::character varying, 'failed'::character varying, 'rejected'::character varying, 'canceled'::character varying])::text[])))
+ck_invoice_requests_timing | invoice_requests | CHECK (((timing_mode)::text = ANY ((ARRAY['invoice_first'::character varying, 'payment_first'::character varying])::text[])))
+ck_invoice_requests_type | invoice_requests | CHECK (((invoice_type)::text = ANY ((ARRAY['vat_special'::character varying, 'vat_normal'::character varying, 'e_invoice'::character varying])::text[])))
+invoice_requests_pkey | invoice_requests | PRIMARY KEY (id)
+uq_invoice_requests_org_request_no | invoice_requests | UNIQUE (org_id, request_no)
+
+trigger | table | timing | event
+trg_billing_profiles_touch | billing_profiles | BEFORE | UPDATE
+trg_installments_touch | installments | BEFORE | UPDATE
+trg_invoice_adapter_settings_touch | invoice_adapter_settings | BEFORE | UPDATE
+trg_invoice_item_mappings_touch | invoice_item_mappings | BEFORE | UPDATE
+trg_invoice_request_events_touch | invoice_request_events | BEFORE | UPDATE
+trg_invoice_request_installments_touch | invoice_request_installments | BEFORE | UPDATE
+trg_invoice_request_items_touch | invoice_request_items | BEFORE | UPDATE
+trg_invoice_requests_touch | invoice_requests | BEFORE | UPDATE
+
+table_count: 9
