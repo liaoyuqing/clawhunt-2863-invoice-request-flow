@@ -81,6 +81,20 @@ Expected last line: `35 passed`. The suite needs a real PostgreSQL 16 database
 because the rules it protects are enforced by real constraints (partial unique
 index, check constraints, triggers), not by Python alone.
 
+### What each file proves
+
+| File | Cases | What it pins down |
+| --- | --- | --- |
+| `tests/test_ac1_issue_flow.py` | 4 | two settled instalments of one company, approve, request becomes `issued`, both instalments `invoiced`, totals and per-line tax, draft then submit, double submit rejected |
+| `tests/test_ac2_rejections.py` | 5 | deposit instalment `422 DEPOSIT_NOT_INVOICEABLE` (alone and mixed with a payable line), already invoiced `409 CONFLICT` (alone and inside a multi-line selection), repeat application `409` |
+| `tests/test_ac3_timing_mode.py` | 4 | `payment_first` refuses `unsettled` with `422 PAYMENT_NOT_SETTLED`, accepts `settled`, body override switches mode for one request, `invoice_first` allows `unsettled` |
+| `tests/test_ac4_permissions.py` | 7 | only `finance` reviews and retries; `sales_consultant` gets `403 FORBIDDEN`; unknown role `403`; missing header `401`; rejection releases the claim; another organisation `404` |
+| `tests/test_flow_extras.py` | 15 | state whitelist, adapter failure, retry keeps `request_no`, async callback and its idempotency, billing header gate, cross-company selection, unknown id, cancel, audit trail, list scoping, `updated_at` trigger, mapping endpoint |
+
+Every case asserts on both the HTTP response and a follow-up SQL read, so a
+green run means the database really holds the state, not just that a handler
+returned a string.
+
 Every test truncates the `fin2863` tables first, so point `FIN_DB_URL` at a
 disposable database. To regenerate the evidence pack:
 
